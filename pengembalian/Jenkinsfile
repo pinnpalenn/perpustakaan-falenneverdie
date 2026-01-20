@@ -1,0 +1,27 @@
+pipeline {
+    agent any
+    tools {
+        maven 'MAVEN'
+    }
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+        stage('Build Pengembalian') {
+            steps {
+                dir('pengembalian') {
+                    sh 'mvn clean package -DskipTests'
+                }
+            }
+        }
+        stage('Test Pengembalian') {
+            steps {
+                dir('pengembalian') {
+                    sh 'mvn test'
+                }
+            }
+        }
+    }
+}

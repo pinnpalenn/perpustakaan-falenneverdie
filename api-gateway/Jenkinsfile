@@ -1,0 +1,27 @@
+pipeline {
+    agent any
+    tools {
+        maven 'MAVEN'
+    }
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+        stage('Build API Gateway') {
+            steps {
+                dir('api-gateway') {
+                    sh 'mvn clean package -DskipTests'
+                }
+            }
+        }
+        stage('Test API Gateway') {
+            steps {
+                dir('api-gateway') {
+                    sh 'mvn test'
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,27 @@
+pipeline {
+    agent any
+    tools {
+        maven 'MAVEN'
+    }
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+        stage('Build Peminjaman') {
+            steps {
+                dir('peminjaman') {
+                    sh 'mvn clean package -DskipTests'
+                }
+            }
+        }
+        stage('Test Peminjaman') {
+            steps {
+                dir('peminjaman') {
+                    sh 'mvn test'
+                }
+            }
+        }
+    }
+}

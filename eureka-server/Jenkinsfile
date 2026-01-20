@@ -1,0 +1,27 @@
+pipeline {
+    agent any
+    tools {
+        maven 'MAVEN'
+    }
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+        stage('Build Eureka') {
+            steps {
+                dir('eureka-server') {
+                    sh 'mvn clean package -DskipTests'
+                }
+            }
+        }
+        stage('Test Eureka') {
+            steps {
+                dir('eureka-server') {
+                    sh 'mvn test'
+                }
+            }
+        }
+    }
+}

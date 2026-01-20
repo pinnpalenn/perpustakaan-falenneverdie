@@ -1,0 +1,27 @@
+pipeline {
+    agent any
+    tools {
+        maven 'MAVEN'
+    }
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+        stage('Build Buku') {
+            steps {
+                dir('buku') {
+                    sh 'mvn clean package -DskipTests'
+                }
+            }
+        }
+        stage('Test Buku') {
+            steps {
+                dir('buku') {
+                    sh 'mvn test'
+                }
+            }
+        }
+    }
+}
