@@ -32,6 +32,7 @@ scrape_configs:
         - 'buku-service:8082'
         - 'peminjaman-service:8083'
         - 'pengembalian-service:8084'
+        - 'api-gateway:9000'
         labels:
           environment: 'docker'
 
